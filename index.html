@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather Forecast</title>
+    <link href="css/output.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Oswald:wght@200..700&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  </head>
+
+  <body class="flex lg:justify-center bg-gray-100 font-inter mb-36">
+    <div id="loader"
+      class="fixed inset-0 flex items-center justify-center bg-black/40 backdrop-blur-sm z-50">
+
+      <div class="flex flex-col items-center gap-3">
+      
+      <div class="w-12 h-12 border-4 border-white border-t-transparent rounded-full animate-spin"></div>
+      
+      <p class="text-white text-sm">Loading weather...</p>
+    </div>
+
+</div>
+    <div class="flex flex-col lg:mt-10 lg:w-[65%] p-6 lg:p-0 w-full hidden" id="weather-dashboard">
+      <header class="flex md:flex-row md:justify-between w-full md:items-center items-start flex-col">
+        <div class="flex flex-col gap-1">
+          <div class="flex gap-2 items-end">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-navigation text-blue-500 fill-blue-500/20 mb-1"
+              aria-hidden="true"
+            >
+              <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+            </svg>
+            <h1 class="text-2xl font-inter font-black">SkyCast</h1>
+          </div>
+          <p class="whitespace-nowrap text-gray-500 font-semibold font-inter text-sm" id="date">
+            Thursday, April 9
+          </p>
+        </div>
+        <div class="relative mt-4 md:mt-0 w-full md:w-auto">
+          <input
+            type="text"
+            placeholder="Search city..."
+            class="bg-white text-gray-800 placeholder:text-gray-500 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:shadow-md shadow-md rounded-3xl pl-10 py-2 md:w-64 w-full"
+            id="search-input"
+          />
+          <span class="absolute top-14 right-2
+             bg-red-500 text-white 
+             px-4 py-2 
+             rounded-lg 
+             shadow-lg 
+             text-sm font-medium hidden" id="error-message">
+             City not found
+          </span>
+          <button class="absolute left-3 top-2.5" id="search-button">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-search text-gray-500"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+      <div class="lg:mt-8 mt-4 flex flex-row overflow-x-auto py-2">
+        <button
+          class="bg-white font-bold text-gray-600 border border-gray-300 px-6 py-1 rounded-3xl mr-2 hover:bg-gray-200 transition font-inter whitespace-nowrap nav-btn"
+        >
+          Lagos
+        </button>
+        <button
+          class="bg-white font-bold text-gray-600 border border-gray-300 px-6 py-1 rounded-3xl mr-2 hover:bg-gray-200 transition font-inter whitespace-nowrap nav-btn"
+        >
+          London
+        </button>
+        <button
+          class="bg-white font-bold text-gray-600 border border-gray-300 px-6 py-1 rounded-3xl mr-2 hover:bg-gray-200 transition font-inter whitespace-nowrap nav-btn"
+        >
+          Tokyo
+        </button>
+        <button
+          class="bg-white font-bold text-gray-600 border border-gray-300 px-6 py-1 rounded-3xl mr-2 hover:bg-gray-200 transition font-inter whitespace-nowrap nav-btn"
+        >
+          New York
+        </button>
+        <button
+          class="bg-white font-bold text-gray-600 border border-gray-300 px-6 py-1 rounded-3xl mr-2 hover:bg-gray-200 transition font-inter whitespace-nowrap nav-btn"
+        >
+          Paris
+        </button>
+        <button
+          class="bg-white font-bold text-gray-600 border border-gray-300 px-6 py-1 rounded-3xl mr-2 hover:bg-gray-200 transition font-inter whitespace-nowrap nav-btn"
+        >
+          Sydney
+        </button>
+      </div>
+      <div class="lg:mt-8 mt-4 flex lg:flex-row flex-col gap-4 pt-4">
+        <div class="flex flex-col h-[850px] lg:h-[750px] w-full lg:w-[65%] gap-8 justify-start pb-2">
+          <div
+            class="w-full h-3/4  lg:h-[65%] rounded-[40px] bg-gradient-to-br from-blue-400 via-blue-500 to-blue-600 relative shadow-xl shadow-blue-200 opacity-0 translate-y-8 transition duration-700 ease-out"
+            id = "dashboard"
+          >
+            <div class="md:ml-16 md:mt-12 ml-6 mt-6 flex flex-row gap-2 items-end">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-map-pin text-blue-100 mb-1"
+                aria-hidden="true"
+              >
+                <path
+                  d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
+                ></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <p class="text-white font-black md:text-xl text-lg font-inter" id="city-name">Lagos</p>
+            </div>
+            <p class="md:ml-16 ml-6 md:mt-4 flex items-start mt-3">
+              <span class="text-white font-black md:text-9xl text-8xl font-inter " id="temp-data"
+                >31</span
+              >
+              <span class="text-white md:text-5xl text-xl mt-2 font-light">°C</span>
+            </p>
+            <div class="ml-6 md:ml-16 flex flex-row items-center gap-4 mt-4">
+              <div id="weather-icon">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="32"
+                  height="32"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-sun text-white"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <path d="M12 2v2"></path>
+                  <path d="M12 20v2"></path>
+                  <path d="m4.93 4.93 1.41 1.41"></path>
+                  <path d="m17.66 17.66 1.41 1.41"></path>
+                  <path d="M2 12h2"></path>
+                  <path d="M20 12h2"></path>
+                  <path d="m6.34 17.66-1.41 1.41"></path>
+                  <path d="m19.07 4.93-1.41 1.41"></path>
+                </svg>
+              </div>
+              <p class="text-white text-2xl font-semibold" id="weather">Sunny</p>
+            </div>
+            <div class="flex flex-row md:ml-16 md:mt-16 ml-6 absolute md:bottom-16 mt-8 lg:bottom-11">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-thermometer text-white mr-2" aria-hidden="true"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"></path></svg>
+                <p class="text-white mr-6 font-medium font-inter" id="tempMax">High: 33°</p>
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-thermometer rotate-180 text-white mr-2" aria-hidden="true"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"></path></svg>
+                <p class="text-white mr-8 font-medium font-inter" id="tempMin">Low: 26°</p>
+            </div> 
+            <div class="grid grid-cols-3 md:grid-cols-1 gap-4 absolute md:right-8 md:top-12 bottom-7 ml-6 md:bottom-14 w-[87%] sm:w-[92%] md:w-28 pl-2">
+                <div class="bg-white lg:h-[7.5rem] h-[8.5rem] md:w-24 rounded-3xl bg-opacity-40 border border-white border-opacity-50 flex flex-col items-center justify-center transform transition hover:-translate-y-1">
+                    <div class="bg-blue-400 h-11 w-11 flex justify-center items-center rounded-2xl bg-opacity-50 mt-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-droplets text-white" aria-hidden="true"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"></path><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"></path></svg>
+                    </div>
+                    <span class="text-gray-500 font-medium text-xs font-inter mt-2">HUMIDITY</span>
+                    <span class="font-bold text-xl text-myblack font-inter" id="humidity">78%</span>
+                </div>
+                 <div class="bg-white lg:h-[7.5rem] h-[8.5rem] md:w-24 rounded-3xl bg-opacity-40 border border-white border-opacity-50 flex flex-col items-center justify-center transform transition hover:-translate-y-1">
+                    <div class="bg-green-400 h-11 w-11 flex justify-center items-center rounded-2xl bg-opacity-50 mt-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wind text-white" aria-hidden="true"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"></path><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"></path><path d="M9.8 4.4A2 2 0 1 1 11 8H2"></path></svg>
+                    </div>
+                    <span class="text-gray-500 font-medium text-xs font-inter mt-2">WIND</span>
+                    <div class="flex flex-row justify-center items-center gap-1">
+                        <span class="font-bold text-xl text-myblack font-inter" id="wind">12</span>
+                        <span class="font-medium text-sm font-inter text-myblack w">Km/h</span>
+                    </div>
+                </div>
+                 <div class="bg-white lg:h-[7.5rem] h-[8.5rem] md:w-24 rounded-3xl bg-opacity-40 border border-white border-opacity-50 flex flex-col items-center justify-center transform transition hover:-translate-y-1">
+                    <div class="bg-purple-400 h-11 w-11 flex justify-center items-center rounded-2xl bg-opacity-50 mt-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye text-white" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                    </div>
+                    <span class="text-gray-500 font-medium text-xs font-inter mt-2">VISIBILITY</span>
+                    <div class="flex flex-row justify-center items-center gap-1">
+                        <span class="font-bold text-xl text-myblack font-inter" id="visibility">10</span>
+                        <span class="font-medium text-sm font-inter text-myblack">Km</span>
+                    </div>
+                </div>
+            </div>
+          </div>
+          <div>
+            <span class="my-4 font-inter text-myblack font-bold text-lg">5-Day Forecast</span>
+          </div>
+          <div class="grid gap-4 grid-cols-6 sm:grid-cols-5">
+
+            <div class="bg-white h-36 col-span-2 sm:col-span-1 flex flex-col justify-center items-center border border-gray-200 rounded-xl shadow">
+              <span class="font-semibold text-sm text-[#45556c] mb-3 dayDailyForecast">Mon</span>
+              <div class="weather-forecast-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun text-yellow-400" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+              </div>
+              <span class="font-bold text-lg text-myblack mt-3 forecast-temp">31°C</span>
+            </div>
+
+            <div class=" bg-white h-36 col-span-2 sm:col-span-1 flex flex-col items-center justify-center border border-gray-200 rounded-xl shadow">
+              <span class="font-semibold text-sm text-[#45556c] mb-3 dayDailyForecast">Tue</span>
+              <div class="weather-forecast-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cloud text-slate-400" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg>
+              </div>
+              <span class="font-bold text-lg text-myblack mt-3 forecast-temp">31°C</span>
+            </div>
+
+            <div class="bg-white h-36 col-span-2 sm:col-span-1 flex flex-col items-center justify-center border border-gray-200 rounded-xl shadow">
+              <span class="font-semibold text-sm text-[#45556c] mb-3 dayDailyForecast">Wed</span>
+              <div class="weather-forecast-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cloud text-slate-400" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg>
+              </div>
+              <span class="font-bold text-lg text-myblack mt-3 forecast-temp">31°C</span>
+            </div>
+
+            <div class="bg-white h-36 col-span-3 sm:col-span-1 flex flex-col items-center justify-center border border-gray-200 rounded-xl shadow">
+              <span class="font-semibold text-sm text-[#45556c] mb-3 dayDailyForecast">Thu</span>
+              <div class="weather-forecast-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cloud-rain text-blue-400" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"></path><path d="M16 14v6"></path><path d="M8 14v6"></path><path d="M12 16v6"></path></svg>
+              </div>
+              <span class="font-bold text-lg text-myblack mt-3 forecast-temp">31°C</span>
+            </div>
+
+            <div class="bg-white h-36 col-span-3 sm:col-span-1 flex flex-col items-center justify-center border border-gray-200 rounded-xl shadow">
+              <span class="font-semibold text-sm text-[#45556c] mb-3 dayDailyForecast">Fri</span>
+              <div class="weather-forecast-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cloud-sun text-slate-400" aria-hidden="true"><path d="M12 2v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="M20 12h2"></path><path d="m19.07 4.93-1.41 1.41"></path><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"></path><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"></path></svg>
+              </div>
+              <span class="font-bold text-lg text-myblack mt-3 forecast-temp">31°C</span>
+            </div>
+
+          </div>
+      </div>
+      <div class="lg:w-[35%] w-full flex flex-col gap-4 pb-2">
+        <div class="w-full h-56 bg-white flex flex-col gap-2 p-6 mt-6 lg:mt-0 rounded-3xl border border-gray-200 shadow">
+            <span class="font-bold text-sm text-[#90a1b9] mb-3">AIR QUALITY INDEX</span>
+            <span class="font-black text-4xl text-myblack" id="air-quality-index">42</span>
+            <span class="font-bold text-sm text-[#00c950]" id="air-quality-text">Good</span>
+            <div class="w-full h-2 bg-gray-200 rounded-lg mb-3">
+              <div class="bg-[#00c950] w-[30%] h-2 rounded-l-md" id="aqi-percent"></div>
+            </div>
+            <span class="font-medium text-xs text-[#90a1b9]" id="air-description">The air quality is generally acceptable for most individuals.</span>
+        </div>
+        <div class="w-full h-56 bg-white flex flex-col gap-2 p-8 mt-6 lg:mt-0 rounded-3xl border border-gray-200 shadow ">
+            <span class="font-bold text-sm text-[#90a1b9] mb-2">Sunrise & Sunset</span>
+            <div class="flex flex-row gap-4 mb-4">
+              <div class="bg-orange-400 h-11 w-11 flex justify-center items-center rounded-2xl bg-opacity-30">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sunrise text-orange-600" aria-hidden="true"><path d="M12 2v8"></path><path d="m4.93 10.93 1.41 1.41"></path><path d="M2 18h2"></path><path d="M20 18h2"></path><path d="m19.07 10.93-1.41 1.41"></path><path d="M22 22H2"></path><path d="m8 6 4-4 4 4"></path><path d="M16 18a4 4 0 0 0-8 0"></path></svg>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-bold text-xs text-[#90a1b9]">Sunrise</span>
+                <span class="font-bold text-lg text-myblack" id="sunrise-element">06:34 AM</span>
+              </div>
+            </div>
+            <div class="flex flex-row gap-4">
+              <div class="bg-purple-400 h-11 w-11 flex justify-center items-center rounded-2xl bg-opacity-30">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sunrise  text-purple-600" aria-hidden="true"><path d="M12 2v8"></path><path d="m4.93 10.93 1.41 1.41"></path><path d="M2 18h2"></path><path d="M20 18h2"></path><path d="m19.07 10.93-1.41 1.41"></path><path d="M22 22H2"></path><path d="m8 6 4-4 4 4"></path><path d="M16 18a4 4 0 0 0-8 0"></path></svg>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-bold text-xs text-[#90a1b9]">Sunset</span>
+                <span class="font-bold text-lg text-myblack" id="sunset-element">06:34 AM</span>
+              </div>
+            </div>
+        </div>
+        <div class="w-full md:h-40 h-40 flex flex-row gap-4 lg:mt-0">
+          <div class="w-[50%] bg-white flex flex-col gap-1 p-5 mt-6 lg:mt-0 rounded-3xl border border-gray-200 shadow justify-center">
+            <span class="font-bold text-sm text-[#90a1b9] uppercase mb-3">UV Index</span>
+            <span class="font-black text-2xl text-myblack" id="uvi-value">6</span>
+            <span class="font-bold uppercase text-xs text-[#90a1b9]" id="uvi-level">High</span>
+          </div>
+          <div class="w-[50%] bg-white flex flex-col gap-1 p-5 mt-6 lg:mt-0 rounded-3xl border border-gray-200 shadow justify-center">
+            <span class="font-bold text-sm text-[#90a1b9] uppercase mb-3">Feels Like</span>
+            <span class="font-black text-2xl text-myblack" id="feels-like-value">23°</span>
+            <span class="font-bold uppercase text-xs text-[#90a1b9]">Humidity Effect</span>
+          </div>
+        </div>
+        <div class="w-full h-60 bg-white flex flex-col gap-2 p-6 mt-6 lg:mt-0 rounded-3xl border border-gray-200 shadow justify-end items-center relative">
+          <span class="font-bold text-sm text-[#90a1b9] uppercase absolute left-8 top-8">Pressure</span>
+          <div class="relative w-24 h-24 rounded-full bg-[conic-gradient(#3b82f8_0%_75%,#e5e7eb_75%_100%)] items-center justify-center flex" id="pressure-progress">
+            <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center flex-col">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wind-arrow-down text-blue-500 mb-1" aria-hidden="true"><path d="M10 2v8"></path><path d="M12.8 21.6A2 2 0 1 0 14 18H2"></path><path d="M17.5 10a2.5 2.5 0 1 1 2 4H2"></path><path d="m6 6 4 4 4-4"></path></svg>
+              <span class="font-semibold text-base text-myblack" id="pressure">1015</span>
+            </div>
+          </div>
+          <span class="uppercase font-bold text-xs text-[#90a1b9] mt-6">Atmospheric Pressure</span>
+        </div>
+      </div>
+    </div>
+    <div class="w-full h-80 bg-white flex flex-col gap-2 p-6 mt-8 rounded-3xl border border-gray-200 shadow relative justify-end items-center hidden" id="hourly-forecast">
+      <span class="absolute top-8 left-6 font-bold text-lg">Hourly Forecast</span>
+      <span class="absolute top-8 right-6 px-3 py-1 bg-blue-300 bg-opacity-50 rounded-3xl text-blue-600 font-bold text-xs">24 Hours</span>
+      <div class="h-52 w-full">
+       <canvas id="myChart" class="p-4"></canvas>
+      </div>
+    </div>
+
+    <footer class="hidden" id="footer">
+      <div class="w-full flex justify-center items-center mt-16">
+        <span class="font-bold text-base uppercase text-[#90a1b9] text-center tracking-[0.25rem] p-4 items-center justify-center flex">Powered by Weather API & SkyCast Design</span>
+      </div>
+    </footer>
+
+    <script src="chart/chart.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dayjs@1/dayjs.min.js"></script>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
